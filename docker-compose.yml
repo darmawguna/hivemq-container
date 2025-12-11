@@ -1,0 +1,16 @@
+
+services:
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: hivemq_broker
+    restart: always
+    ports:
+      # Port untuk MQTT biasa (TCP)
+      - "1883:1883"
+    volumes:
+      # Menyimpan data dan config agar tidak hilang saat container restart
+      - ./data:/opt/hivemq/data
+      - ./log:/opt/hivemq/log
+      # Kita akan binding config file nanti (lihat Langkah 3)
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms512m
